@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type LazyExoticComponent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type LazyExoticComponent } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon';
 import { PostCard } from '../components/PostCard';
@@ -61,6 +61,41 @@ function TocList({ toc, activeId }: { toc: TocEntry[]; activeId: string | null }
   );
 }
 
+/**
+ * Desktop sidebar: the table of contents scrolls on its own when it's taller than the screen,
+ * so the share buttons below it always stay visible, and it keeps the current section in view.
+ */
+function TocSidebar({ post, toc, activeId }: { post: PostMeta; toc: TocEntry[]; activeId: string | null }) {
+  const scrollBox = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = scrollBox.current;
+    const item = box?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!box || !item || box.scrollHeight <= box.clientHeight) return;
+    const margin = 24;
+    const top = item.offsetTop;
+    const bottom = top + item.offsetHeight;
+    if (top - margin < box.scrollTop) box.scrollTo({ top: top - margin, behavior: 'smooth' });
+    else if (bottom + margin > box.scrollTop + box.clientHeight) {
+      box.scrollTo({ top: bottom + margin - box.clientHeight, behavior: 'smooth' });
+    }
+  }, [activeId]);
+
+  return (
+    <div className="sticky top-[100px] hidden max-h-[calc(100vh-124px)] flex-col lg:flex">
+      <nav aria-label="In this article" className="flex min-h-0 flex-col">
+        <p className="eyebrow mb-5 shrink-0">In this article</p>
+        <div ref={scrollBox} className="toc-scroll relative min-h-0 overflow-y-auto overscroll-contain pr-2">
+          <TocList toc={toc} activeId={activeId} />
+        </div>
+      </nav>
+      <div className="mt-8 shrink-0 border-t border-black/12 pt-6">
+        <ShareButtons post={post} label="Share" />
+      </div>
+    </div>
+  );
+}
+
 /** Table of contents (when the post has 3+ sections), the article, and the follow-up CTA. */
 function PostContent({ post, body }: { post: PostMeta; body: PostBody }) {
   const showToc = body.toc.length >= 3;
@@ -76,15 +111,7 @@ function PostContent({ post, body }: { post: PostMeta; body: PostBody }) {
               <TocList toc={body.toc} activeId={activeId} />
             </nav>
           </details>
-          <div className="sticky top-[110px] hidden max-h-[calc(100vh-140px)] overflow-y-auto pr-2 pb-4 lg:block">
-            <nav aria-label="In this article">
-              <p className="eyebrow mb-5">In this article</p>
-              <TocList toc={body.toc} activeId={activeId} />
-            </nav>
-            <div className="mt-10 border-t border-black/12 pt-8">
-              <ShareButtons post={post} label="Share" />
-            </div>
-          </div>
+          <TocSidebar post={post} toc={body.toc} activeId={activeId} />
         </aside>
       )}
 

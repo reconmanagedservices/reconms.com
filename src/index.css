@@ -93,6 +93,12 @@
   left: 1rem;
 }
 
+/* Blog post sidebar: a slim scrollbar when the table of contents is taller than the screen. */
+.toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(17 19 18 / 0.25) transparent;
+}
+
 /* Card whose title link covers the whole card, so the link's text is just the title. */
 .card-link::after {
   content: '';
