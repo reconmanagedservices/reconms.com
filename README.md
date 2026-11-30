@@ -122,10 +122,13 @@ One-time setup in the Cloudflare dashboard:
 
 1. **Workers & Pages → reconms-com → Settings → Builds → Deploy Hooks:** create a hook for the
    production branch and copy its URL.
-2. **Settings → Variables and Secrets → Add:** type **Secret**, name `DEPLOY_HOOK_URL`, value the
-   hook URL. Treat the URL like a password: anyone who has it can trigger builds.
+2. **Settings → Variables and Secrets → Add** (the Worker's runtime section, *not* the
+   "Variables and secrets" box under **Builds**, which only exists during builds): type
+   **Secret**, name `DEPLOY_HOOK_URL`, value the hook URL. Treat the URL like a password: anyone
+   who has it can trigger builds.
 
-The cron's runs and messages ("Scheduled posts: …") appear under the Worker's **Logs**. If the
+The cron's runs and messages ("Scheduled posts: …") appear under the Worker's **Logs**; each
+morning's message says whether the deploy hook secret is set. If the
 secret is missing, a due post won't publish until the next push (any edit) rebuilds the site.
 
 ### Publishing without Pages CMS
