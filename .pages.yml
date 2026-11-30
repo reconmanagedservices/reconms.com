@@ -19,11 +19,14 @@ content:
       template: "{title}.md"
       field: create
     exclude: [README.md]
+    # Pages CMS 3.0 format: `sort` lists the sortable columns; `default` sets the initial order.
     view:
       primary: title
       fields: [title, date, category, draft]
-      sort: date
-      order: desc
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Title
