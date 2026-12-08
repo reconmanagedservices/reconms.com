@@ -9,6 +9,7 @@ import ProductsPage from './pages/ProductsPage';
 import DetailPage from './pages/DetailPage';
 import BlogIndexPage from './pages/BlogIndexPage';
 import PostPage from './pages/PostPage';
+import SecurityCheckupPage from './pages/SecurityCheckupPage';
 import ServicesPage from './pages/ServicesPage';
 import { posts } from './blog';
 import IndustriesPage from './pages/IndustriesPage';
@@ -55,6 +56,7 @@ export default function App() {
         ))}
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="free-security-checkup" element={<SecurityCheckupPage />} />
         <Route path="terms" element={deferred(<TermsPage />)} />
         <Route path="privacy-policy" element={deferred(<PrivacyPolicyPage />)} />
         {posts.length > 0 && <Route path="blog" element={<BlogIndexPage />} />}

@@ -172,3 +172,29 @@ export function DarkCtaPanel({
     </section>
   );
 }
+
+/** Offer for the free security checkup, shown on security-focused service and industry pages. */
+export function CheckupBand() {
+  return (
+    <section className="section-shell !pb-0" aria-labelledby="checkup-band-heading">
+      <div className="grid gap-8 rounded-[2.5rem] border border-black/10 bg-white p-7 sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-12 lg:p-12">
+        <span className="grid size-16 place-items-center rounded-[1.25rem] bg-[#111312] text-white">
+          <Icon name="shield" className="size-7" />
+        </span>
+        <div>
+          <p className="eyebrow">Free security checkup</p>
+          <h2 id="checkup-band-heading" className="mt-4 font-display text-3xl leading-none tracking-[-.04em] sm:text-4xl">
+            How does your business look from the outside?
+          </h2>
+          <p className="mt-4 max-w-2xl leading-7 text-black/58">
+            See how your email, domain and website security hold up, with practical ways to fix what we find. Results
+            are instant, and there’s no software to install and no obligation.
+          </p>
+        </div>
+        <Link to="/free-security-checkup/" className="button button-dark justify-self-start">
+          Get your free checkup <Icon name="arrow" className="size-4" />
+        </Link>
+      </div>
+    </section>
+  );
+}

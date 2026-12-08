@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon';
-import { ClosingCta, FaqList } from '../components/Sections';
+import { CheckupBand, ClosingCta, FaqList } from '../components/Sections';
 import { Seo } from '../components/Seo';
 import { industries, products, services, site } from '../content';
 import type { PageMeta } from '../seo';
@@ -119,6 +119,8 @@ export default function DetailPage({
           </div>
         </div>
       </section>
+
+      {page.checkup && <CheckupBand />}
 
       {page.reasons && (
         <section className="section-shell">

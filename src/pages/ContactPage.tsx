@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { ContactForm } from '../components/ContactForm';
 import { Icon } from '../components/Icon';
 import { FaqList, PageHero } from '../components/Sections';
@@ -73,9 +74,14 @@ export default function ContactPage() {
             <p className="text-xs font-bold tracking-[.18em] text-white/45 uppercase">Office hours</p>
             <p className="mt-2 text-white/75">{site.hours.label}</p>
           </div>
-          <a href={site.customerPortal} className="mt-10 inline-flex items-center gap-2 text-sm font-semibold">
-            Existing customer portal <Icon name="arrow" className="size-4" />
-          </a>
+          <div className="mt-10 flex flex-col items-start gap-4 border-t border-white/12 pt-7">
+            <Link to="/free-security-checkup/" className="inline-flex items-center gap-2 text-sm font-semibold">
+              <Icon name="shield" className="size-4" /> Free security checkup
+            </Link>
+            <a href={site.customerPortal} className="inline-flex items-center gap-2 text-sm font-semibold">
+              Existing customer portal <Icon name="arrow" className="size-4" />
+            </a>
+          </div>
         </aside>
       </section>
 

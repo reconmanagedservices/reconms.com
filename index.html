@@ -12,6 +12,12 @@
     <title>Managed IT Services in Beaumont, TX | Recon Managed Services</title>
     <meta name="description" content="Beaumont-based managed IT services for Southeast Texas." />
     <!--seo:end-->
+    <!--
+      Hides the free security checkup bar before the first paint if this visitor dismissed it in
+      the last 30 days (see SiteLayout.tsx). If you change this script, update its sha256 hash in
+      the Content-Security-Policy in public/_headers; the build fails until they match.
+    -->
+    <script>try{var d=+localStorage.getItem('recon:checkup-bar-dismissed');if(d&&Date.now()-d<2592e6)document.documentElement.dataset.checkupBar='off'}catch(e){}</script>
     <meta name="theme-color" content="#101211" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

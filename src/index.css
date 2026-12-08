@@ -742,3 +742,8 @@ footer a:hover {
     animation: none !important;
   }
 }
+
+/* Set by the inline script in index.html (before first paint) or the bar's dismiss button. */
+html[data-checkup-bar='off'] .checkup-bar {
+  display: none;
+}

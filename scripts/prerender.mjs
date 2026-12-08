@@ -1,5 +1,6 @@
 // Renders every route to static HTML after `vite build`, so each page ships with real
 // content and its own <title>, description, canonical URL, social tags and structured data.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -18,6 +19,16 @@ const template = (await fs.readFile(path.join(dist, 'index.html'), 'utf8')).repl
 );
 if (!/<!--seo:start-->[\s\S]*<!--seo:end-->/.test(template) || !template.includes('<!--app-html-->')) {
   throw new Error('index.html is missing the <!--seo:start-->…<!--seo:end--> or <!--app-html--> markers');
+}
+
+// The Content-Security-Policy only allows inline scripts listed by hash. Fail the build if an
+// inline <script> in index.html changed without its hash being updated in public/_headers.
+const headersFile = await fs.readFile(path.join(root, 'public', '_headers'), 'utf8');
+for (const [, code] of template.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  const hash = `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+  if (!headersFile.includes(hash)) {
+    throw new Error(`Inline script in index.html is not allowed by the CSP. Add ${hash} to script-src in public/_headers.`);
+  }
 }
 
 const escapeAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

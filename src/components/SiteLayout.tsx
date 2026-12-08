@@ -15,6 +15,53 @@ const servicePaths = new Set(services.map((service) => service.path));
 // Blog posts live at top-level URLs (/<slug>/) but belong to the Blog menu item.
 const postPaths = new Set(posts.map(postPath));
 
+const checkupPath = '/free-security-checkup/';
+
+/** Hides the checkup bar for 30 days. index.html reads the same key before the first paint. */
+function dismissCheckupBar() {
+  document.documentElement.dataset.checkupBar = 'off';
+  try {
+    localStorage.setItem('recon:checkup-bar-dismissed', String(Date.now()));
+  } catch {
+    // Storage blocked (private mode): the bar stays hidden until the next page load.
+  }
+  document.querySelector<HTMLElement>('header a')?.focus();
+}
+
+/** Slim, dismissible offer above the header on every page except the checkup page itself. */
+function CheckupBar() {
+  return (
+    <div className="checkup-bar bg-[#0a0b0b] text-white">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-5 py-2 sm:px-8 lg:px-12">
+        <p className="flex min-w-0 flex-1 items-center justify-center gap-2.5 text-center text-sm leading-6">
+          <Icon name="shield" className="hidden size-4 shrink-0 text-white/60 sm:block" />
+          <span>
+            <strong className="font-semibold">Is your business secure online?</strong>
+            <span className="hidden text-white/65 md:inline">
+              {' '}
+              See how your email, domain and website security hold up.
+            </span>{' '}
+            <Link
+              to={checkupPath}
+              className="inline-flex items-center gap-1 font-semibold whitespace-nowrap underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            >
+              Get your free checkup <Icon name="arrow" className="size-3.5" />
+            </Link>
+          </span>
+        </p>
+        <button
+          type="button"
+          onClick={dismissCheckupBar}
+          aria-label="Dismiss the free security checkup message"
+          className="grid size-8 shrink-0 place-items-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
+        >
+          <Icon name="x" className="size-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function SiteLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname, hash } = useLocation();
@@ -37,6 +84,8 @@ export function SiteLayout() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+
+      {pathname !== checkupPath && <CheckupBar />}
 
       <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f4f4f1]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
@@ -186,6 +235,7 @@ export function SiteLayout() {
               <div className="mt-5 grid gap-3 text-sm text-white/55">
                 <a href={site.phoneHref}>{site.phone}</a>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
+                <Link to={checkupPath}>Free security checkup</Link>
                 <a href={site.customerPortal}>Customer portal</a>
                 <a href={site.careers}>Careers</a>
               </div>

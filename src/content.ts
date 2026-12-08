@@ -74,6 +74,8 @@ export const site = {
   careers: 'https://my.reconms.com',
   /** Online scheduling for a discovery call (opens in a new tab). */
   bookingUrl: 'https://crm.reconms.com/book/discovery-call-mkq8373wd9',
+  /** The free security checkup form (hosted in Recon's CRM). Explained at /free-security-checkup/. */
+  securityCheckupUrl: 'https://crm.reconms.com/check',
   /** Texas Private Security license, shown in the footer on every page. */
   securityLicense: 'TX Private Security License #B30823401',
   linkedIn: 'https://www.linkedin.com/company/reconms/',

@@ -175,8 +175,8 @@ export default function HomePage() {
               <Link to="/contact/" className="button button-light">
                 Get your IT assessment <Icon name="arrow" className="size-4" />
               </Link>
-              <Link to="/services/" className="button button-ghost">
-                Explore services
+              <Link to="/free-security-checkup/" className="button button-ghost">
+                <Icon name="shield" className="size-4" /> Free security checkup
               </Link>
             </div>
             <div className="mt-14 grid max-w-2xl gap-5 border-t border-white/15 pt-6 sm:grid-cols-3">

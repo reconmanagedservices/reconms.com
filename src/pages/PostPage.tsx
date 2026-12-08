@@ -136,13 +136,29 @@ function PostContent({ post, body }: { post: PostMeta; body: PostBody }) {
         <aside
           className={`mt-8 flex flex-col gap-6 rounded-[2.5rem] bg-[#111312] p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10 ${showToc ? '' : 'mx-auto max-w-[860px]'}`}
         >
-          <div>
-            <p className="font-display text-2xl tracking-tight">Have questions about your own setup?</p>
-            <p className="mt-2 leading-7 text-white/60">Talk with Recon’s team in Beaumont about what this means for you.</p>
-          </div>
-          <Link to="/contact/" className="button button-light shrink-0">
-            Talk to an expert <Icon name="arrow" className="size-4" />
-          </Link>
+          {post.category === 'Security' ? (
+            <>
+              <div>
+                <p className="font-display text-2xl tracking-tight">How does your business hold up?</p>
+                <p className="mt-2 leading-7 text-white/60">
+                  Get a free, instant checkup of your email, domain and website security. No software and no obligation.
+                </p>
+              </div>
+              <Link to="/free-security-checkup/" className="button button-light shrink-0">
+                Get your free checkup <Icon name="arrow" className="size-4" />
+              </Link>
+            </>
+          ) : (
+            <>
+              <div>
+                <p className="font-display text-2xl tracking-tight">Have questions about your own setup?</p>
+                <p className="mt-2 leading-7 text-white/60">Talk with Recon’s team in Beaumont about what this means for you.</p>
+              </div>
+              <Link to="/contact/" className="button button-light shrink-0">
+                Talk to an expert <Icon name="arrow" className="size-4" />
+              </Link>
+            </>
+          )}
         </aside>
       </div>
     </div>

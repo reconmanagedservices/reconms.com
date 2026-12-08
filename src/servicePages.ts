@@ -30,6 +30,8 @@ export type DetailPageContent = {
   faqs: { question: string; answer: string }[];
   /** Paths of the related pages to show (defaults to every other page in the section). */
   related?: string[];
+  /** Show the free security checkup offer mid-page (security-focused services and industries). */
+  checkup?: boolean;
 };
 
 export type ServicePageContent = DetailPageContent & { key: ServicePageKey };
@@ -305,6 +307,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
 
   cybersecurity: {
     key: 'cybersecurity',
+    checkup: true,
     related: ['/security-risk-compliance/', '/managed/', '/comanaged/'],
     path: '/cybersecurity/',
     shortName: 'Cybersecurity',
@@ -414,6 +417,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
 
   compliance: {
     key: 'compliance',
+    checkup: true,
     path: '/security-risk-compliance/',
     shortName: 'Risk & Compliance',
     serviceType: 'Security risk and compliance services',

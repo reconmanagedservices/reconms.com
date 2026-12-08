@@ -145,6 +145,34 @@ export const pageMeta = {
       'Contact Recon Managed Services in Beaumont, TX. Call (409) 757-8115 or send a message about managed IT, cybersecurity, or co-managed IT support.',
     path: '/contact/',
   },
+  securityCheckup: {
+    title: 'Free Security Checkup',
+    titleTag: 'Free Business Security Checkup | Recon Managed Services',
+    description:
+      'Get a free, instant checkup of your business’s email, domain and website security. No software, no access needed and no obligation. From Recon in Beaumont, TX.',
+    path: '/free-security-checkup/',
+    schema: [
+      {
+        '@type': 'Service',
+        '@id': `${site.url}/free-security-checkup/#service`,
+        name: 'Free business security checkup',
+        serviceType: 'Email, domain and website security check',
+        description:
+          'A free, instant checkup of a business’s publicly visible email authentication, DNS, domain registration and website security, with practical recommendations.',
+        url: `${site.url}/free-security-checkup/`,
+        provider: { '@id': orgId },
+        areaServed: serviceAreaSchema,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `${site.url}/free-security-checkup/` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Free Security Checkup', item: `${site.url}/free-security-checkup/` },
+        ],
+      },
+    ],
+  },
   terms: {
     title: 'Terms of Use',
     description: 'The terms that govern your access to and use of the Recon Managed Services website, reconms.com.',

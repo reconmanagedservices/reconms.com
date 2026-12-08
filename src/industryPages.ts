@@ -373,6 +373,7 @@ export const industryPages: Record<IndustryPageKey, IndustryPageContent> = {
 
   professionalServices: {
     key: 'professionalServices',
+    checkup: true,
     related: ['/industries/financial-services/', '/industries/healthcare/', '/industries/nonprofits/'],
     path: '/industries/professional-services/',
     shortName: 'Professional Services',
@@ -484,6 +485,7 @@ export const industryPages: Record<IndustryPageKey, IndustryPageContent> = {
 
   financialServices: {
     key: 'financialServices',
+    checkup: true,
     related: ['/industries/professional-services/', '/industries/healthcare/', '/industries/local-government/'],
     path: '/industries/financial-services/',
     shortName: 'Financial Services',
@@ -602,6 +604,7 @@ export const industryPages: Record<IndustryPageKey, IndustryPageContent> = {
 
   healthcare: {
     key: 'healthcare',
+    checkup: true,
     related: ['/industries/professional-services/', '/industries/public-safety/', '/industries/nonprofits/'],
     path: '/industries/healthcare/',
     shortName: 'Healthcare',
@@ -828,6 +831,7 @@ export const industryPages: Record<IndustryPageKey, IndustryPageContent> = {
 
   localGovernment: {
     key: 'localGovernment',
+    checkup: true,
     related: ['/industries/public-safety/', '/industries/nonprofits/', '/industries/transportation-logistics/'],
     path: '/industries/local-government/',
     shortName: 'Local Government',
@@ -937,6 +941,7 @@ export const industryPages: Record<IndustryPageKey, IndustryPageContent> = {
   },
   publicSafety: {
     key: 'publicSafety',
+    checkup: true,
     related: ['/industries/local-government/', '/industries/healthcare/', '/industries/transportation-logistics/'],
     path: '/industries/public-safety/',
     shortName: 'Public Safety',
