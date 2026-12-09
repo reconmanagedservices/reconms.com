@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, allPages, fullTitle, canonicalUrl, isNotFound, socialImage, structuredData, posts } = await import(
+const { render, llmsTxt, allPages, fullTitle, canonicalUrl, isNotFound, socialImage, structuredData, posts } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 // Drop developer-only HTML comments (keeping the <!--seo:…--> and <!--app-html--> markers).
@@ -199,5 +199,9 @@ Canonical: https://reconms.com/.well-known/security.txt
 await fs.mkdir(path.join(dist, '.well-known'), { recursive: true });
 await fs.writeFile(path.join(dist, '.well-known', 'security.txt'), securityTxt);
 console.log('wrote dist/.well-known/security.txt');
+
+// llms.txt (https://llmstxt.org): a Markdown site summary for AI tools, built from src/llms.ts.
+await fs.writeFile(path.join(dist, 'llms.txt'), llmsTxt());
+console.log('wrote dist/llms.txt');
 
 await fs.rm(ssrDir, { recursive: true, force: true });

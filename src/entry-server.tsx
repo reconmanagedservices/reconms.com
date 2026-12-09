@@ -5,6 +5,7 @@ import App from './App';
 
 export { allPages, canonicalUrl, fullTitle, isNotFound, pageMeta, socialImage, structuredData } from './seo';
 export { posts, formatPostDate } from './blog';
+export { llmsTxt } from './llms';
 
 async function prerenderOnce(url: string): Promise<string> {
   const { prelude } = await prerenderToNodeStream(
