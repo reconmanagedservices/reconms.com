@@ -187,8 +187,8 @@ export function CheckupBand() {
             How does your business look from the outside?
           </h2>
           <p className="mt-4 max-w-2xl leading-7 text-black/58">
-            See how your email, domain and website security hold up, with practical ways to fix what we find. Results
-            are instant, and there’s no software to install and no obligation.
+            See how your email, website, domain and internet-facing systems hold up, with a score out of 100 and
+            practical ways to fix what we find. Results are instant, with no software to install and no obligation.
           </p>
         </div>
         <Link to="/free-security-checkup/" className="button button-dark justify-self-start">

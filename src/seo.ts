@@ -149,16 +149,16 @@ export const pageMeta = {
     title: 'Free Security Checkup',
     titleTag: 'Free Business Security Checkup | Recon Managed Services',
     description:
-      'Get a free, instant checkup of your business’s email, domain and website security. No software, no access needed and no obligation. From Recon in Beaumont, TX.',
+      'Get a free, instant outside-in check of your business’s email, website, domain and internet-facing security, scored out of 100. No software or access needed.',
     path: '/free-security-checkup/',
     schema: [
       {
         '@type': 'Service',
         '@id': `${site.url}/free-security-checkup/#service`,
         name: 'Free business security checkup',
-        serviceType: 'Email, domain and website security check',
+        serviceType: 'Outside-in technology and cybersecurity assessment',
         description:
-          'A free, instant checkup of a business’s publicly visible email authentication, DNS, domain registration and website security, with practical recommendations.',
+          'A free, instant outside-in assessment of a business’s email, website, domain and DNS, internet-facing systems, software lifecycle, potential vulnerabilities and breach exposure, scored out of 100 with practical recommendations.',
         url: `${site.url}/free-security-checkup/`,
         provider: { '@id': orgId },
         areaServed: serviceAreaSchema,

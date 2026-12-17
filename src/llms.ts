@@ -39,7 +39,7 @@ export function llmsTxt(): string {
     link(
       'Free security checkup',
       '/free-security-checkup/',
-      'A free, instant check of a business’s publicly visible email, DNS, domain registration and website security.',
+      'A free, instant outside-in assessment of a business’s email, website, domain, internet-facing systems, software and breach exposure, scored out of 100.',
     ),
     link(
       'Assessment information',
