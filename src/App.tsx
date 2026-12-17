@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { Route, Routes } from 'react-router';
 import { SiteLayout } from './components/SiteLayout';
 import AboutPage from './pages/AboutPage';
+import AssessmentInfoPage from './pages/AssessmentInfoPage';
 import ContactPage from './pages/ContactPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -57,6 +58,7 @@ export default function App() {
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="free-security-checkup" element={<SecurityCheckupPage />} />
+        <Route path="assessment-info" element={<AssessmentInfoPage />} />
         <Route path="terms" element={deferred(<TermsPage />)} />
         <Route path="privacy-policy" element={deferred(<PrivacyPolicyPage />)} />
         {posts.length > 0 && <Route path="blog" element={<BlogIndexPage />} />}

@@ -173,6 +173,23 @@ export const pageMeta = {
       },
     ],
   },
+  assessmentInfo: {
+    title: 'About Your Technology & Cybersecurity Assessment',
+    titleTag: 'Cybersecurity Assessment Scoring | Recon Managed Services',
+    description:
+      'How Recon’s outside-in Technology & Cybersecurity Assessment works: what it checks, how the score out of 100 is calculated, and the data sources it draws on.',
+    path: '/assessment-info/',
+    schema: [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Free Security Checkup', item: `${site.url}/free-security-checkup/` },
+          { '@type': 'ListItem', position: 3, name: 'Assessment Information', item: `${site.url}/assessment-info/` },
+        ],
+      },
+    ],
+  },
   terms: {
     title: 'Terms of Use',
     description: 'The terms that govern your access to and use of the Recon Managed Services website, reconms.com.',

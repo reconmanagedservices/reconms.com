@@ -41,6 +41,11 @@ export function llmsTxt(): string {
       '/free-security-checkup/',
       'A free, instant check of a business’s publicly visible email, DNS, domain registration and website security.',
     ),
+    link(
+      'Assessment information',
+      '/assessment-info/',
+      'How the Technology & Cybersecurity Assessment is scored, and the data sources it draws on.',
+    ),
     ...(posts.length ? [link('Blog', '/blog/', 'Practical IT and cybersecurity advice.')] : []),
     ...(posts.length ? ['', '## Blog posts', '', ...posts.map((p) => link(p.title, postPath(p), p.description))] : []),
     '',
