@@ -83,6 +83,19 @@ still shows but says online messages are unavailable, with email/phone instead, 
 console lists which settings are missing. Sender and recipient addresses are `CONTACT_FROM` /
 `CONTACT_TO` in `wrangler.jsonc`.
 
+## Downloads (installers)
+
+Large files such as installers are served from the Cloudflare R2 bucket **reconms-downloads**
+(bound as `DOWNLOADS` in `wrangler.jsonc`), not from git: static site files are limited to 25 MiB
+each, and binaries would bloat the repository's history.
+
+- A file named `connect.msi` in the bucket is downloadable at `https://reconms.com/downloads/connect.msi`.
+- To add or replace a file: Cloudflare dashboard → R2 Object Storage → reconms-downloads → Upload.
+  Uploading a file with the same name replaces it and keeps the link. Changes reach visitors within an hour.
+- File names may use letters, numbers, `.`, `-` and `_` (no folders). Downloads are kept out of search
+  results (`X-Robots-Tag: noindex`) and support resuming. Code is in `worker/downloads.ts`.
+- The bucket must exist before deploying: the Worker build fails if `reconms-downloads` is missing.
+
 ## Blog posts
 
 Posts are Markdown files in `content/blog/` (one file per post; the file name is the URL, so

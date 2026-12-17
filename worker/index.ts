@@ -3,11 +3,12 @@
  *
  * Static pages are served straight from ./dist by Cloudflare's asset handling and never
  * reach this code. Only requests matching `run_worker_first` in wrangler.jsonc (/api/*,
- * /robots.txt and the scheduled-posts file) run here.
+ * /robots.txt, /downloads/* and the scheduled-posts file) run here.
  *
  * It also runs once a day (`triggers.crons` in wrangler.jsonc) to publish scheduled blog posts.
  */
 import { handleContact, handleContactConfig } from './contact';
+import { DOWNLOADS_PREFIX, handleDownload } from './downloads';
 import { publishScheduledPosts, SCHEDULE_PATH } from './schedule';
 
 export interface Env {
@@ -34,6 +35,8 @@ export interface Env {
    * calls it to rebuild the site when a scheduled blog post's date arrives.
    */
   DEPLOY_HOOK_URL?: string;
+  /** R2 bucket of installers and other large files, served at /downloads/<name> (worker/downloads.ts). */
+  DOWNLOADS?: R2Bucket;
 }
 
 export default {
@@ -54,11 +57,16 @@ export default {
     if (pathname === '/api/contact') {
       return handleContact(request, env);
     }
-    // Internal file for the daily check; not part of the public site.
-    if (pathname === SCHEDULE_PATH) {
-      return env.ASSETS.fetch(new URL('/404.html', request.url)).then(
+    const notFound = () =>
+      env.ASSETS.fetch(new URL('/404.html', request.url)).then(
         (page) => new Response(page.body, { status: 404, headers: page.headers }),
       );
+    if (pathname.startsWith(DOWNLOADS_PREFIX)) {
+      return handleDownload(request, env, notFound);
+    }
+    // Internal file for the daily check; not part of the public site.
+    if (pathname === SCHEDULE_PATH) {
+      return notFound();
     }
     if (pathname.startsWith('/api/')) {
       return Response.json({ ok: false, error: 'not_found' }, { status: 404 });

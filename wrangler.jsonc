@@ -9,9 +9,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Only API requests (and robots.txt and the internal scheduled-posts file, see
+    // Only API requests (and robots.txt, /downloads/* and the internal scheduled-posts file, see
     // worker/index.ts) run the Worker; everything else is served straight from the static files.
-    "run_worker_first": ["/api/*", "/robots.txt", "/scheduled-posts.json"],
+    "run_worker_first": ["/api/*", "/robots.txt", "/downloads/*", "/scheduled-posts.json"],
     // Pages live at /about/ (matching the old WordPress URLs); /about redirects to /about/.
     "html_handling": "force-trailing-slash",
     // Unknown URLs get dist/404.html with a real 404 status.
@@ -27,6 +27,9 @@
   "triggers": {
     "crons": ["7 12 * * *"]
   },
+  // Installers and other files too large for the static site (25 MiB per file), served at
+  // https://reconms.com/downloads/<file name>. Upload them in the dashboard: R2 → reconms-downloads.
+  "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "reconms-downloads" }],
   "observability": {
     "enabled": true
   }
