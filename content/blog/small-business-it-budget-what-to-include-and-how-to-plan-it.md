@@ -44,7 +44,7 @@ The inventory may reveal duplicate services, licenses assigned to former employe
 
 Include every physical device the business expects to purchase or replace during the year.
 
-![](/assets/blog/small-business-it-budget-what-to-include-and-how-to-plan-it-1.jpg)
+![Business owner reviewing figures with a calculator at her desk](/assets/blog/small-business-it-budget-what-to-include-and-how-to-plan-it-1.jpg)
 
 The cost of a new computer may also include monitors, docking stations, keyboards, headsets, webcams, carrying cases, warranty coverage, and delivery.
 
@@ -240,7 +240,7 @@ You may also need to separate operating expenses from capital purchases for acco
 
 1.  Create an inventory of your hardware, software, services, suppliers, and contracts.
 
-![](/assets/blog/small-business-it-budget-what-to-include-and-how-to-plan-it-2.jpg)
+![Calculator and printed budget charts on a desk beside a keyboard](/assets/blog/small-business-it-budget-what-to-include-and-how-to-plan-it-2.jpg)
 
 2.  Record current monthly and annual costs, renewal dates, and notice periods.
 3.  Identify equipment that needs to be replaced during the budget period.

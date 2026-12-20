@@ -946,9 +946,9 @@ export const industryPages: Record<IndustryPageKey, IndustryPageContent> = {
     path: '/industries/public-safety/',
     shortName: 'Public Safety',
     serviceType: 'Managed IT services for public safety agencies',
-    titleTag: 'Public Safety IT Services in Beaumont, TX | Recon Managed Services',
+    titleTag: 'Public Safety IT Services in Texas | Recon Managed Services',
     description:
-      'Managed IT and cybersecurity for police, fire, EMS, and emergency communications agencies in Southeast Texas: dependable systems and protected data.',
+      'Managed IT and cybersecurity for police, fire, EMS, and emergency communications agencies in Texas: dependable systems, protected data, and support that knows the work.',
     hero: {
       title: 'IT for public safety agencies.',
       text: 'Dependable systems and protected data for police departments, sheriff’s offices, fire departments, EMS, and emergency communications across Southeast Texas.',

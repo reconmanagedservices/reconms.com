@@ -360,6 +360,8 @@ export type Leader = {
   contacts?: { label: string; href: string }[];
   /** Languages spoken, for schema.org knowsLanguage. */
   languages?: string[];
+  /** Two-sentence bio shown under blog posts they wrote. */
+  authorBio?: string;
 };
 
 /** Leadership shown on the Why Recon page (src/pages/AboutPage.tsx). */
@@ -369,6 +371,8 @@ export const leadership: Leader[] = [
     credential: 'PMP',
     title: 'Chief Technology Officer',
     photo: '/assets/team/justin-hidalgo.webp',
+    authorBio:
+      'Justin is Recon’s Chief Technology Officer, with nearly 20 years in enterprise IT, including leadership roles in local government across Southeast Texas. He specializes in public safety technology and holds the PMP and dozens of IT certifications.',
     bio: [
       'Justin has worked in enterprise IT for nearly 20 years, including leadership roles in local government across Southeast Texas. He specializes in public safety technology and brings a first responder’s perspective to it: he served as a volunteer firefighter for nearly 15 years and has served as a law enforcement officer since 2017, where he remains active today.',
       'At Recon, Justin leads the technical team and drives the innovation behind how we support and protect our clients. He is a certified Project Management Professional (PMP) and holds dozens of IT certifications.',
@@ -408,3 +412,53 @@ export function formatAreaList(areas: string[]) {
     names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')}, and ${names.at(-1)}`;
   return `${joined} ${names.length > 1 ? (kind.endsWith('y') ? kind.slice(0, -1) + 'ies' : kind + 'es') : kind}`;
 }
+
+/** Anchor for a leader's card on /about/, e.g. "Justin Hidalgo" → "justin-hidalgo". */
+export const personSlug = (name: string) => name.toLowerCase().replace(/\W+/g, '-');
+
+/** The leader a blog post's author name refers to, if any. */
+export const findLeader = (name: string) => leadership.find((person) => person.name === name);
+
+/** FAQs on /free-security-checkup/ (also its FAQPage structured data). */
+export const checkupFaqs = [
+  {
+    question: 'Is the security checkup really free?',
+    answer:
+      'Yes. There’s no cost, no contract and no obligation. If you’d like help with what the checkup finds, we’re happy to talk, but that’s entirely up to you.',
+  },
+  {
+    question: 'How long does it take?',
+    answer:
+      'About a minute to fill out the form. Your results appear as soon as the checkup finishes, and a copy is sent to the email address you provide.',
+  },
+  {
+    question: 'Do you need access to our network or accounts?',
+    answer:
+      'No. The checkup uses only information that anyone on the internet can see: your domain, your email settings, your website and other systems that face the public. There’s nothing to install and no passwords to share.',
+  },
+  {
+    question: 'Will it affect our website or email?',
+    answer:
+      'No. We never log in to anything, test passwords or try to break in. Nothing on your network is touched, and nothing is installed.',
+  },
+  {
+    question: 'Is this a full security audit?',
+    answer:
+      'No. It’s a preliminary, outside-in look and a starting point for a conversation. Much of what keeps a business safe can’t be seen from outside, such as backups, the computers your team uses, how accounts are protected and how your staff are trained. We look at those together when we meet.',
+  },
+  {
+    question: 'How is the score calculated?',
+    answer:
+      'Seven security areas each count for a share of a score out of 100, and every finding is weighed by how serious it is and how sure we are of it. Systems run by other companies, and checks that couldn’t be completed, are never held against you. Our assessment information page explains the full method.',
+  },
+  {
+    question: 'Can I check any domain?',
+    answer:
+      'Please check only a domain you’re authorized to, such as your own business’s. The form asks you to confirm that before the checkup runs.',
+  },
+  {
+    question: 'What do you do with my information?',
+    answer:
+      'We use your details to send your results and to follow up about them, as described in our Privacy Policy. You’ll only receive our security tips by email if you choose to.',
+  },
+];

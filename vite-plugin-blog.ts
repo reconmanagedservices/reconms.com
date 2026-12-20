@@ -69,6 +69,26 @@ function addHeadingIds(html: string) {
   return { html: withIds, toc };
 }
 
+/**
+ * The page already shows the post title as its only <h1>. A "# Heading" at the top of a post
+ * (Pages CMS editors often add one) becomes a subtitle, or is dropped when it repeats the title;
+ * any other "# Heading" becomes an h2.
+ */
+function demoteH1s(html: string, title: string) {
+  const comparable = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  return html
+    .replace(/^\s*<h1>([\s\S]*?)<\/h1>\s*/, (_m, inner: string) =>
+      comparable(stripHtml(inner)) === comparable(title) ? '' : `<p class="post-subtitle">${inner}</p>\n`,
+    )
+    .replace(/<h1>([\s\S]*?)<\/h1>/g, '<h2>$1</h2>');
+}
+
+/** Hand-typed brand suffixes ("… | Recon", "… | Recon Beaumont"): the site adds its own where it fits. */
+const cleanTitle = (title: string) => title.trim().replace(/\s+[|·–—-]\s+Recon\b[^|]*$/i, '').trim();
+
+/** Every post is written by Justin Hidalgo unless its front matter names someone else. */
+export const DEFAULT_AUTHOR = 'Justin Hidalgo';
+
 function parsePost(file: string) {
   const slug = path.basename(file, '.md');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
@@ -79,7 +99,8 @@ function parsePost(file: string) {
   const date = toIsoDate(data.date, 'date', file);
   if (!date) throw new Error(`${file}: missing "date"`);
 
-  const html = (marked.parse(content, { gfm: true, async: false }) as string)
+  const title = cleanTitle(String(data.title));
+  const html = demoteH1s(marked.parse(content, { gfm: true, async: false }) as string, title)
     // Lazy-load images inside posts.
     .replace(/<img /g, '<img loading="lazy" decoding="async" ')
     // Open links to other sites in the same tab, but don't pass referrer details.
@@ -93,14 +114,19 @@ function parsePost(file: string) {
 
   const meta = {
     slug,
-    title: String(data.title).trim(),
+    title,
+    seoTitle: data.seoTitle ? cleanTitle(String(data.seoTitle)) || null : null,
     description,
     date,
-    updated: toIsoDate(data.updated, 'updated', file) ?? null,
+    // An "updated" date before the publish date (easy to set by accident in the CMS) is ignored.
+    updated: (() => {
+      const updated = toIsoDate(data.updated, 'updated', file);
+      return updated && updated > date ? updated : null;
+    })(),
     category: data.category ? String(data.category).trim() : null,
     image: data.image ? String(data.image).trim() : null,
     imageAlt: data.imageAlt ? String(data.imageAlt).trim() : null,
-    author: data.author ? String(data.author).trim() : 'Recon Managed Services',
+    author: data.author ? String(data.author).trim() : DEFAULT_AUTHOR,
     draft: data.draft === true,
     readingMinutes: Math.max(1, Math.round(text.split(' ').length / 220)),
   };

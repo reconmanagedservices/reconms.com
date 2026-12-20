@@ -1,5 +1,6 @@
 ---
 title: "Still on Windows 10? Here’s Why You’re Putting Your Business at Risk"
+seoTitle: "Still on Windows 10? Why Your Business Is at Risk"
 date: 2026-08-20
 description: "Windows 10 reached the end of Microsoft support on October 14, 2025, which means it no longer gets security updates."
 category: "Microsoft"

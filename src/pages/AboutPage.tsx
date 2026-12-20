@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { Icon, type IconName } from '../components/Icon';
 import { ClosingCta, PageHero } from '../components/Sections';
 import { Seo } from '../components/Seo';
-import { leadership } from '../content';
+import { leadership, personSlug } from '../content';
 import { pageMeta } from '../seo';
 
 const principles: [title: string, text: string, icon: IconName][] = [
@@ -79,7 +79,7 @@ export default function AboutPage() {
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           {leadership.map((person) => (
-            <article key={person.name} className="overflow-hidden rounded-[2rem] bg-white">
+            <article key={person.name} id={personSlug(person.name)} className="scroll-mt-28 overflow-hidden rounded-[2rem] bg-white">
               <img
                 src={person.photo}
                 alt={`${person.name}, ${person.title}`}

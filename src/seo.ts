@@ -1,4 +1,4 @@
-import { leadership, products, services, site } from './content';
+import { checkupFaqs, faqs, findLeader, leadership, personSlug, products, services, site } from './content';
 import { postPath, posts, type PostMeta } from './blog';
 import { industryPages } from './industryPages';
 import { productPages } from './productPages';
@@ -31,6 +31,19 @@ const serviceAreaSchema = site.serviceArea.flatMap(({ state, cities, counties })
   ...cities.map((city) => ({ '@type': city.endsWith('Peninsula') ? 'Place' : 'City', name: `${city}, ${state}` })),
   ...counties.map((county) => ({ '@type': 'AdministrativeArea', name: `${county}, ${state}` })),
 ]);
+
+/** FAQPage structured data for the questions shown on a page (the answers must match the page). */
+function faqSchema(items: { question: string; answer: string }[], path: string) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${site.url}${path}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
 
 const sectionCrumbs = {
   service: { name: 'Services', path: '/services/' },
@@ -66,6 +79,7 @@ function detailPageMeta(page: DetailPageContent, kind: keyof typeof sectionCrumb
           { '@type': 'ListItem', position: 3, name: page.shortName, item: url },
         ],
       },
+      ...(page.faqs.length ? [faqSchema(page.faqs, page.path)] : []),
     ],
   };
 }
@@ -129,7 +143,8 @@ export const pageMeta = {
     path: '/about/',
     schema: leadership.map((person) => ({
       '@type': 'Person',
-      '@id': `${site.url}/about/#${person.name.toLowerCase().replace(/\W+/g, '-')}`,
+      '@id': `${site.url}/about/#${personSlug(person.name)}`,
+      url: `${site.url}/about/#${personSlug(person.name)}`,
       name: person.name,
       ...(person.credential && { honorificSuffix: person.credential }),
       jobTitle: person.title,
@@ -144,6 +159,7 @@ export const pageMeta = {
     description:
       'Contact Recon Managed Services in Beaumont, TX. Call (409) 757-8115 or send a message about managed IT, cybersecurity, or co-managed IT support.',
     path: '/contact/',
+    schema: [faqSchema(faqs, '/contact/')],
   },
   securityCheckup: {
     title: 'Free Security Checkup',
@@ -171,6 +187,7 @@ export const pageMeta = {
           { '@type': 'ListItem', position: 2, name: 'Free Security Checkup', item: `${site.url}/free-security-checkup/` },
         ],
       },
+      faqSchema(checkupFaqs, '/free-security-checkup/'),
     ],
   },
   assessmentInfo: {
@@ -215,13 +232,26 @@ export const pageMeta = {
   },
 } satisfies Record<string, PageMeta>;
 
+/**
+ * Title tag for a post: the full brand when it fits in about 60 characters (what Google shows),
+ * a short " | Recon" when that fits, otherwise the post title alone.
+ */
+function postTitleTag(title: string) {
+  for (const suffix of [` | ${site.name}`, ' | Recon']) {
+    if (title.length + suffix.length <= 60) return `${title}${suffix}`;
+  }
+  return title;
+}
+
 /** Metadata + BlogPosting/BreadcrumbList structured data for a blog post. */
 export function postPageMeta(post: PostMeta): PageMeta {
   const path = postPath(post);
   const url = `${site.url}${path}`;
   const image = post.image ? { url: `${site.url}${post.image}`, alt: post.imageAlt ?? post.title } : undefined;
+  const leader = findLeader(post.author);
   return {
     title: post.title,
+    titleTag: postTitleTag(post.seoTitle ?? post.title),
     description: post.description,
     path,
     ogType: 'article',
@@ -240,7 +270,15 @@ export function postPageMeta(post: PostMeta): PageMeta {
         mainEntityOfPage: url,
         image: image?.url ?? `${site.url}/assets/og-image.png`,
         ...(post.category ? { articleSection: post.category } : {}),
-        author: { '@id': orgId },
+        author: leader
+          ? {
+              '@type': 'Person',
+              '@id': `${site.url}/about/#${personSlug(leader.name)}`,
+              name: leader.name,
+              jobTitle: leader.title,
+              url: `${site.url}/about/#${personSlug(leader.name)}`,
+            }
+          : { '@id': orgId },
         publisher: { '@id': orgId },
       },
       {

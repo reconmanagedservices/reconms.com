@@ -1,10 +1,9 @@
 ---
-title: What's Included in Managed IT Services? | Recon Beaumont
+title: What's Included in Managed IT Services?
 date: 2026-12-03
 updated: 2026-12-03
 description: >-
-  How much do managed IT services cost in Southeast Texas? Explore pricing,
-  what's included, and how Recon helps Beaumont businesses get more value.
+  What do managed IT services include? A plain-English guide to support, monitoring, security, backups and what may cost extra in Southeast Texas.
 category: IT Management
 image: /assets/blog/recon_managed_it_services_featured_updated.webp
 imageAlt: >-

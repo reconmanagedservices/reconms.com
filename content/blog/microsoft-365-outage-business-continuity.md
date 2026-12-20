@@ -1,5 +1,6 @@
 ---
 title: "Microsoft 365 Outage: Why Every Business Needs a Continuity Plan"
+seoTitle: "Microsoft 365 Outage: Why You Need a Continuity Plan"
 date: 2026-11-13
 updated: 2026-11-13
 description: The November 12 Microsoft 365 outage disrupted businesses. Learn

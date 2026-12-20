@@ -34,7 +34,7 @@ Depending on the application, business information may remain in the cloud or be
 
 Your IT team can set and monitor security on company-owned devices. With personal devices, employees choose which apps to install, when to update the operating system, who else uses the device, and where files are backed up.
 
-![](/assets/blog/should-employees-use-personal-devices-for-work-1.jpg)
+![Woman checking her personal phone while working on a laptop at a café table](/assets/blog/should-employees-use-personal-devices-for-work-1.jpg)
 
 Management software can enforce some rules, but the available controls depend on the device, operating system, application, and enrollment method.
 
@@ -88,7 +88,7 @@ Apply the same rules to contractors. Their access should be limited to the appli
 
 A personal device should meet your requirements before it can access company information.
 
-![](/assets/blog/should-employees-use-personal-devices-for-work-2.jpg)
+![Person holding a smartphone next to a laptop showing the same content](/assets/blog/should-employees-use-personal-devices-for-work-2.jpg)
 
 ### **Use a supported operating system**
 

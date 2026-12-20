@@ -5,7 +5,9 @@ import { PostCard } from '../components/PostCard';
 import { ClosingCta } from '../components/Sections';
 import { Seo } from '../components/Seo';
 import { ShareButtons } from '../components/ShareButtons';
-import { categorySlug, formatPostDate, loadPostBody, posts, type PostBody, type PostMeta } from '../blog';
+import { categorySlug, formatPostDate, loadPostBody, type PostBody, type PostMeta } from '../blog';
+import { findLeader, personSlug } from '../content';
+import { morePostsLike, relatedPagesFor } from '../relatedPosts';
 import { postPageMeta } from '../seo';
 
 type TocEntry = PostBody['toc'][number];
@@ -97,6 +99,58 @@ function TocSidebar({ post, toc, activeId }: { post: PostMeta; toc: TocEntry[]; 
 }
 
 /** Table of contents (when the post has 3+ sections), the article, and the follow-up CTA. */
+/** "By Justin Hidalgo, PMP" in the post header, linking to the author's card on /about/. */
+function AuthorByline({ post }: { post: PostMeta }) {
+  const leader = findLeader(post.author);
+  if (!leader) return <p className="mt-8 text-base text-white/62 sm:text-lg">By {post.author}</p>;
+  return (
+    <p className="mt-8 flex items-center gap-3 text-base text-white/62 sm:text-lg">
+      <img src={leader.photo} alt={leader.name} width={36} height={36} className="size-9 rounded-full object-cover" />
+      <span>
+        By{' '}
+        <Link to={`/about/#${personSlug(leader.name)}`} rel="author" className="font-semibold text-white hover:underline">
+          {leader.name}
+        </Link>
+        {leader.credential && `, ${leader.credential}`}
+      </span>
+    </p>
+  );
+}
+
+/** "About the author" box under the article. */
+function AuthorBio({ post, wide }: { post: PostMeta; wide: boolean }) {
+  const leader = findLeader(post.author);
+  if (!leader?.authorBio) return null;
+  return (
+    <section
+      aria-labelledby="author-heading"
+      className={`mt-8 flex flex-col gap-6 rounded-[2.5rem] bg-white p-8 sm:flex-row sm:items-start sm:p-10 ${wide ? '' : 'mx-auto max-w-[860px]'}`}
+    >
+      <img
+        src={leader.photo}
+        alt={`${leader.name}, ${leader.title}`}
+        width={96}
+        height={96}
+        loading="lazy"
+        decoding="async"
+        className="size-24 shrink-0 rounded-full object-cover"
+      />
+      <div>
+        <p className="eyebrow">About the author</p>
+        <h2 id="author-heading" className="mt-3 font-display text-2xl tracking-tight">
+          {leader.name}
+          {leader.credential && `, ${leader.credential}`}
+        </h2>
+        <p className="text-sm font-semibold text-black/55">{leader.title}, Recon Managed Services</p>
+        <p className="mt-4 leading-7 text-black/62">{leader.authorBio}</p>
+        <Link to={`/about/#${personSlug(leader.name)}`} className="text-link mt-5">
+          More about {leader.name.split(' ')[0]} <Icon name="arrow" className="size-4" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function PostContent({ post, body }: { post: PostMeta; body: PostBody }) {
   const showToc = body.toc.length >= 3;
   const activeId = useActiveHeading(showToc ? body.toc.map((entry) => entry.id) : []);
@@ -132,6 +186,24 @@ function PostContent({ post, body }: { post: PostMeta; body: PostBody }) {
             </div>
           </div>
         </article>
+
+        <AuthorBio post={post} wide={showToc} />
+
+        <nav
+          aria-label="How Recon can help"
+          className={`mt-8 flex flex-wrap items-center gap-3 ${showToc ? '' : 'mx-auto max-w-[860px]'}`}
+        >
+          <span className="text-sm font-bold">How Recon can help:</span>
+          {relatedPagesFor(post).map((page) => (
+            <Link
+              key={page.path}
+              to={page.path}
+              className="rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-semibold hover:border-black"
+            >
+              {page.title}
+            </Link>
+          ))}
+        </nav>
 
         <aside
           className={`mt-8 flex flex-col gap-6 rounded-[2.5rem] bg-[#111312] p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10 ${showToc ? '' : 'mx-auto max-w-[860px]'}`}
@@ -183,7 +255,7 @@ function postContent(slug: string) {
 export default function PostPage({ post }: { post: PostMeta }) {
   const Content = postContent(post.slug);
   const meta = useMemo(() => postPageMeta(post), [post]);
-  const more = posts.filter((other) => other.slug !== post.slug).slice(0, 3);
+  const more = morePostsLike(post);
 
   return (
     <>
@@ -213,7 +285,8 @@ export default function PostPage({ post }: { post: PostMeta }) {
           <h1 className="mt-7 max-w-5xl font-display text-[clamp(2.6rem,5.6vw,5.4rem)] leading-[.95] tracking-[-.05em]">
             {post.title}
           </h1>
-          <p className="mt-8 text-base text-white/62 sm:text-lg">
+          <AuthorByline post={post} />
+          <p className="mt-3 text-base text-white/62 sm:text-lg">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.updated && post.updated !== post.date && (
               <>

@@ -54,7 +54,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
       eyebrow: 'An extension of your team',
       title: 'Your IT partner should feel like part of your team.',
       paragraphs: [
-        'Recon provides managed IT services for Southeast Texas organizations that need responsive support, stronger cybersecurity, Microsoft 365 expertise, backup and disaster recovery, and strategic IT guidance, all from one accountable team.',
+        'From our office in Beaumont, Recon provides managed IT services for organizations across Southeast Texas that need responsive support, stronger cybersecurity, Microsoft 365 expertise, backup and disaster recovery, and strategic IT guidance, all from one accountable team.',
         'Instead of waiting for something to break, we monitor, maintain, and improve your environment continuously. Your people get quick, friendly help when they need it, and you get a clear picture of where your technology stands and where it should go next.',
         'Support is available 24/7/365 with predictable, flat-rate pricing, so a bad week doesn’t turn into a surprise invoice.',
       ],
@@ -186,7 +186,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
       eyebrow: 'Extend your team',
       title: 'More capacity without more headcount.',
       paragraphs: [
-        'As your technology needs evolve, so do the demands on your internal IT team. Recon’s co-managed IT services provide the additional expertise, resources, and support needed to handle day-to-day responsibilities, while your team focuses on strategic initiatives and long-term goals.',
+        'As your technology needs evolve, so do the demands on your internal IT team. For organizations across Beaumont and Southeast Texas, Recon’s co-managed IT services provide the additional expertise, resources, and support needed to handle day-to-day responsibilities, while your team focuses on strategic initiatives and long-term goals.',
         'Whether you need ongoing support or help with a specific project, Recon works as an extension of your team, providing reliable expertise and resources when you need them most.',
         'You decide where we fit. Some teams hand us the help desk so they can focus on projects; others keep day-to-day support and lean on us for security, escalations, or after-hours coverage.',
       ],
@@ -323,7 +323,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
       eyebrow: 'A practical approach',
       title: 'Protection built around how attacks really happen.',
       paragraphs: [
-        'Most security incidents start with something ordinary: a convincing phishing email, a reused password, a computer that missed an update. Recon builds layers of protection around those everyday risks and keeps them maintained as threats change.',
+        'Most security incidents start with something ordinary: a convincing phishing email, a reused password, a computer that missed an update. Recon builds layers of protection around those everyday risks for organizations across Beaumont and Southeast Texas, and keeps them maintained as threats change.',
         'No product or service can promise to stop every attack. A strong security program lowers the odds of an incident, limits the damage if one happens, and helps you recover quickly. That is what we design for.',
         'Security is a core part of Recon’s managed IT, and we can also work alongside an internal IT team through co-managed IT.',
       ],
@@ -432,7 +432,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
       eyebrow: 'Know where you stand',
       title: 'Security you can explain, not just security you have.',
       paragraphs: [
-        'Protective tools are only part of a security program. Clients, cyber insurers, auditors, and regulators increasingly want to know how you manage risk: what you have assessed, what policies you follow, and how you would respond to an incident.',
+        'Protective tools are only part of a security program. Clients, cyber insurers, auditors, and regulators increasingly want to know how you manage risk: what you have assessed, what policies you follow, and how you would respond to an incident. Recon helps organizations across Beaumont and Southeast Texas answer those questions with confidence.',
         'Recon helps Southeast Texas organizations answer those questions with confidence. We assess your environment against recognized security frameworks and the requirements that apply to you, prioritize the gaps, help close them, and keep documentation current as things change.',
         'Recon doesn’t provide legal advice, audits, or certifications. We focus on the technical and practical side of compliance and work alongside your compliance lead, auditors, and advisers.',
       ],
@@ -563,7 +563,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
       eyebrow: 'Your data, working for you',
       title: 'Stop rebuilding the same spreadsheet every month.',
       paragraphs: [
-        'Most organizations already have the data they need to make better decisions. It’s just spread across accounting software, CRMs, line-of-business systems, and spreadsheets that someone updates by hand, so reports take too long and different people end up with different numbers.',
+        'Most organizations in Beaumont and across Southeast Texas already have the data they need to make better decisions. It’s just spread across accounting software, CRMs, line-of-business systems, and spreadsheets that someone updates by hand, so reports take too long and different people end up with different numbers.',
         'Recon helps you connect that data, define the metrics that matter, and build dashboards and reports that refresh automatically, using business intelligence tools such as Microsoft Power BI.',
         'Because we also manage technology and security, your data connections, access, and sharing are set up securely from the start.',
       ],
@@ -694,7 +694,7 @@ export const servicePages: Record<ServicePageKey, ServicePageContent> = {
       eyebrow: 'Why managed AI',
       title: 'AI with oversight, not guesswork.',
       paragraphs: [
-        'Managed AI services provide the oversight, governance, and technical expertise organizations need to adopt artificial intelligence securely and responsibly. Like managed IT, they help ensure AI platforms are properly configured, continuously monitored, and aligned with business goals.',
+        'Managed AI services provide the oversight, governance, and technical expertise organizations need to adopt artificial intelligence securely and responsibly. Like managed IT, they help ensure AI platforms are properly configured, continuously monitored, and aligned with business goals. Recon provides them to organizations across Beaumont and Southeast Texas.',
         'Recon helps organizations evaluate AI solutions, integrate them with existing systems, establish secure configurations, and provide ongoing management and support. This structured approach lets you take advantage of AI while keeping control over security, data privacy, and how AI is used across your organization.',
       ],
     },

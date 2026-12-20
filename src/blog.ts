@@ -8,6 +8,8 @@ export type PostMeta = {
   /** File name without .md; the post lives at /<slug>/. */
   slug: string;
   title: string;
+  /** Shorter title for search results (front matter `seoTitle`), when the title is long. */
+  seoTitle: string | null;
   description: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;

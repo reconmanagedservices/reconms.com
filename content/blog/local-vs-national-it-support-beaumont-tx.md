@@ -1,5 +1,5 @@
 ---
-title: Local vs. National IT Support in Beaumont, TX | Recon
+title: Local vs. National IT Support in Beaumont, TX
 date: 2026-12-08
 updated: 2026-12-08
 description: >-

@@ -27,6 +27,13 @@ The post itself, written in Markdown.
 ```
 
 - `title` and `date` are required. Everything else is optional.
+- Don't add "| Recon" to the title, and don't repeat it as a `# Heading` in the post: the page shows
+  the title as its heading and adds the brand to search results itself. (A `# Heading` at the top is
+  shown as a subtitle.)
+- `seoTitle`: a shorter title for Google when the title is over about 52 characters.
+- `author`: defaults to Justin Hidalgo, shown with his bio under the post.
+- Give every image a description: `![What the image shows](/assets/blog/photo.jpg)`.
+- Link a new post from the matching service and industry pages in `src/relatedPosts.ts`.
 - Images go in `public/assets/blog/` and are referenced as `/assets/blog/<file>`.
 - `draft: true` keeps a post off the live site (it still shows in `npm run dev`).
 - A future `date` schedules the post: it stays off the live site until that morning (about 7 AM

@@ -30,8 +30,17 @@ content:
     fields:
       - name: title
         label: Title
+        description: Shown at the top of the post. No need to add "| Recon"; the site adds the brand to search results itself.
         type: string
         required: true
+      - name: seoTitle
+        label: Search title (optional)
+        description: A shorter title for Google results, under about 52 characters. Leave blank when the title is already short.
+        type: string
+      - name: author
+        label: Author (optional)
+        description: Leave blank for Justin Hidalgo.
+        type: string
       - name: date
         label: Publish date
         description: A future date schedules the post. It stays hidden until that morning (about 7 AM Central), then publishes automatically.

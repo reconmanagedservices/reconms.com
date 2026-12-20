@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon';
 import { CheckupBand, ClosingCta, FaqList } from '../components/Sections';
+import { PostCard } from '../components/PostCard';
+import { relatedPostsFor } from '../relatedPosts';
 import { Seo } from '../components/Seo';
 import { industries, products, services, site } from '../content';
 import type { PageMeta } from '../seo';
@@ -49,6 +51,7 @@ export default function DetailPage({
 }) {
   const section = sections[kind];
   const others = section.items.filter((item) => item.path !== page.path);
+  const reading = relatedPostsFor(page.path);
   const related = page.related
     ? page.related.map((path) => others.find((item) => item.path === path)).filter((item) => item !== undefined)
     : others;
@@ -204,6 +207,25 @@ export default function DetailPage({
         </div>
         <FaqList items={page.faqs} idPrefix={`${page.key}-faq`} />
       </section>
+
+      {reading.length > 0 && (
+        <section className="section-shell !pt-0" aria-labelledby="reading-heading">
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div className="section-heading">
+              <p className="eyebrow">From the blog</p>
+              <h2 id="reading-heading">Related reading.</h2>
+            </div>
+            <Link to="/blog/" className="text-link">
+              All posts <Icon name="arrow" className="size-4" />
+            </Link>
+          </div>
+          <div className={`mt-14 grid gap-5 md:grid-cols-2 ${reading.length === 3 ? 'xl:grid-cols-3' : ''}`}>
+            {reading.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="bg-[#dfe0dc] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-[1344px]">
