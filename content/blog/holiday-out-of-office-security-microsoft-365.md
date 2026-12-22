@@ -275,7 +275,7 @@ A successful handoff means the morning dispatcher can answer from the right addr
 
 If you’re unsure who can read, send, or forward email on behalf of your business, start with the inbox that would cause the most trouble if nobody could answer it tomorrow.
 
-**\[Contact Recon Managed Services\]([https://reconms.com/contact/)](https://reconms.com/contact/)**)** to talk through your Microsoft 365 email coverage and security settings.
+**[Contact Recon Managed Services](https://reconms.com/contact/)** to talk through your Microsoft 365 email coverage and security settings.
 
 **Recon Managed Services**  
 
