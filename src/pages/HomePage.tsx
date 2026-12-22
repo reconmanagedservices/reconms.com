@@ -161,13 +161,15 @@ export default function HomePage() {
       <section className="hero-grid relative overflow-hidden bg-[#101211] text-white">
         <div className="mx-auto grid min-h-[720px] max-w-[1440px] lg:grid-cols-[1.08fr_.92fr]">
           <div className="relative z-10 flex flex-col justify-center px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-            <p className="eyebrow text-white/60">Beaumont, Texas · Serving Southeast Texas</p>
-            <h1 className="mt-7 max-w-[780px] font-display text-[clamp(3.3rem,7vw,6.9rem)] leading-[.87] tracking-[-.065em]">
-              IT that works.
-              <br />
-              <span className="text-white/38">So you can.</span>
+            <p className="eyebrow text-white/60">Serving Southeast Texas</p>
+            {/* The h1 names the service and city for search; the tagline sits under it. */}
+            <h1 className="mt-7 max-w-[780px] font-display text-[clamp(2.6rem,5.2vw,5rem)] leading-[.95] tracking-[-.055em] text-balance">
+              Managed IT services and IT support in Beaumont,&nbsp;TX
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-8 text-white/67 sm:text-xl">
+            <p className="mt-7 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight tracking-[-.035em]">
+              IT that works. <span className="text-white/50">So you can.</span>
+            </p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-white/67 sm:text-xl">
               Proactive managed IT, cybersecurity, and responsive support that keep your organization secure,
               productive, and ready for what’s next.
             </p>
