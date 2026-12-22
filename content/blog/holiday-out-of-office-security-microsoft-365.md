@@ -43,17 +43,11 @@ For a Southeast Texas contractor, a request for a copy of last month’s invoice
 Here’s how we’d match the work to the right Outlook feature.
 
 | What needs to happen? | Where to start |
-
 |---|---|
-
 | Let customers know when to expect a reply | Schedule an automatic out-of-office message. |
-
 | Let the dispatch team handle requests across shifts | Use a shared mailbox with assigned coverage. |
-
 | Let a coworker review one project’s correspondence | Share a specific folder if it contains everything they need. |
-
 | Let an assistant handle a manager’s meeting requests | Configure calendar delegation and test meeting invitations. |
-
 | Let a colleague reply for a manager while identifying themselves | Ask IT about Send on Behalf and the access needed to read the relevant messages. |
 
 Start with the smallest amount of access that lets the person complete the job. Someone who only needs to reschedule appointments may have no reason to read confidential employee correspondence.
@@ -64,27 +58,21 @@ An effective automatic reply answers two questions. When should the sender expec
 
 Customers rarely need your travel plans, personal cell number, or a list of everyone else taking vacation. Keep the external message short and direct urgent requests to a business contact someone is actually monitoring.
 
-\[Outlook’s automatic reply settings\]([https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook](https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook)) let Microsoft 365 users schedule start and end times and write separate replies for coworkers and outside senders.
+[Outlook’s automatic reply settings](https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook) let Microsoft 365 users schedule start and end times and write separate replies for coworkers and outside senders.
 
 ### Out-of-Office Example for Customers and Vendors
 
-&gt; Thank you for your email. I’ll return Monday, January 4, and will respond when I’m back.
-
-&gt;
-
-&gt; For delivery or scheduling changes that need attention sooner, please email [dispatch@example.com](mailto:dispatch@example.com) with your job number and requested change. For same-day assistance, call our main office at \[office phone number\].
-
-&gt;
-
-&gt; Happy holidays!
+> Thank you for your email. I’ll return Monday, January 4, and will respond when I’m back.
+>
+> For delivery or scheduling changes that need attention sooner, please email dispatch@example.com with your job number and requested change. For same-day assistance, call our main office at [office phone number].
+>
+> Happy holidays!
 
 ### Out-of-Office Example for Coworkers
 
-&gt; I’ll be back Monday, January 4. Jordan is covering dispatch during the morning shift, and Taylor takes over at noon. Please send schedule changes to [dispatch@example.com](mailto:dispatch@example.com) so both shifts can see them.
-
-&gt;
-
-&gt; For urgent issues, use the on-call number in the dispatch handoff sheet. The usual payment approval process stays in effect.
+> I’ll be back Monday, January 4. Jordan is covering dispatch during the morning shift, and Taylor takes over at noon. Please send schedule changes to dispatch@example.com so both shifts can see them.
+>
+> For urgent issues, use the on-call number in the dispatch handoff sheet. The usual payment approval process stays in effect.
 
 Replace the sample names, dates, address, and phone number with your own details. Check the coverage hours before promising a response.
 
@@ -98,7 +86,7 @@ Think about the addresses your customers use most often. If all scheduling chang
 
 A Microsoft 365 shared mailbox gives authorized employees a common place to receive and manage messages. Addresses such as `dispatch@example.com`, `billing@example.com`, and `service@example.com` are good examples.
 
-Each employee signs in with their own work account and opens the shared mailbox through Outlook. Microsoft recommends \[keeping direct sign-in blocked for the shared mailbox account\]([https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide](https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide)).
+Each employee signs in with their own work account and opens the shared mailbox through Outlook. Microsoft recommends [keeping direct sign-in blocked for the shared mailbox account](https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide).
 
 That arrangement lets IT grant a new employee access or remove a departing employee without distributing a common password.
 
@@ -114,7 +102,7 @@ For a small dispatch team, that could be as simple as recording the job number, 
 
 Microsoft documents an important default behavior. A reply sent from a shared mailbox normally goes into the individual sender’s Sent Items folder. The rest of the team may have no copy in the shared mailbox.
 
-Ask IT to review the \[shared mailbox Sent Items settings\]([https://learn.microsoft.com/en-us/microsoft-365/admin/email/configure-a-shared-mailbox?view=o365-worldwide](https://learn.microsoft.com/en-us/microsoft-365/admin/email/configure-a-shared-mailbox?view=o365-worldwide)) and enable shared copies for the sending permissions your team uses.
+Ask IT to review the [shared mailbox Sent Items settings](https://learn.microsoft.com/en-us/microsoft-365/admin/email/configure-a-shared-mailbox?view=o365-worldwide) and enable shared copies for the sending permissions your team uses.
 
 When a customer calls at noon, the second shift should be able to see exactly which gate the morning dispatcher told the driver to use.
 
@@ -123,20 +111,16 @@ When a customer calls at noon, the second shift should be able to see exactly wh
 “I need access to the mailbox” sounds like a straightforward request. In Microsoft 365, reading a message and sending a reply are separate permissions.
 
 | Permission | What it allows | What the customer sees |
-
 |---|---|---|
-
 | **Full Access** | Open the mailbox and read, add, change, or remove items. Sending requires a separate permission. | This permission alone doesn’t let the employee send from the mailbox. |
-
 | **Send As** | Send a message using the mailbox’s identity. It doesn’t grant permission to read the inbox. | The message appears to come from Dispatch. |
-
 | **Send on Behalf** | Send for another mailbox while identifying the employee. It doesn’t grant permission to read the inbox. | The message identifies Jordan on behalf of Dispatch. |
 
 For the dispatcher in our example, Full Access and Send As may be appropriate if she needs to manage the entire dispatch inbox and reply using the department’s address.
 
-For an assistant covering a manager, Send on Behalf may be a better fit when customers should know who answered. If a coworker only needs to read a handful of messages, \[sharing an Outlook folder\]([https://support.microsoft.com/en-us/outlook/sharing/share-and-access-another-person-s-mailbox-or-folder-in-outlook](https://support.microsoft.com/en-us/outlook/sharing/share-and-access-another-person-s-mailbox-or-folder-in-outlook)) may be sufficient.
+For an assistant covering a manager, Send on Behalf may be a better fit when customers should know who answered. If a coworker only needs to read a handful of messages, [sharing an Outlook folder](https://support.microsoft.com/en-us/outlook/sharing/share-and-access-another-person-s-mailbox-or-folder-in-outlook) may be sufficient.
 
-One detail worth checking with IT is whether both sending permissions have been assigned. Under \[Exchange Online’s permission rules\]([https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-permissions-for-recipients](https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-permissions-for-recipients)), Send As takes precedence when someone has both. That matters if you expect the recipient to see the employee’s name.
+One detail worth checking with IT is whether both sending permissions have been assigned. Under [Exchange Online’s permission rules](https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-permissions-for-recipients), Send As takes precedence when someone has both. That matters if you expect the recipient to see the employee’s name.
 
 ## 5. Keep Multifactor Authentication Turned On
 
@@ -159,13 +143,13 @@ You shouldn’t have to interrupt Christmas dinner so someone at work can check 
 
 Forwarding everything to a personal email address might sound convenient when somebody is traveling. It can also send customer records, invoices, attachments, and internal conversations outside the systems your business manages.
 
-Ask IT about approved mobile access, a shared mailbox, or limited delegation instead. Review any existing forwarding rules before the break. If you find \[an unfamiliar destination or a rule that hides incoming messages\]([https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account](https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account)), ask IT to investigate it promptly.
+Ask IT about approved mobile access, a shared mailbox, or limited delegation instead. Review any existing forwarding rules before the break. If you find [an unfamiliar destination or a rule that hides incoming messages](https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account), ask IT to investigate it promptly.
 
 ### Keep Payment Approvals Separate From Mailbox Access
 
 An employee covering the billing inbox may need to confirm receipt of an invoice. That doesn’t give them authority to change a supplier’s banking information.
 
-If a vendor requests a payment change, have the employee call a trusted number already on file. Follow your normal approval process, including any second approval your business requires. The \[FBI’s guidance on business email compromise\]([https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise](https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise)) explains why even a familiar email conversation can contain a fraudulent request.
+If a vendor requests a payment change, have the employee call a trusted number already on file. Follow your normal approval process, including any second approval your business requires. The [FBI’s guidance on business email compromise](https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise) explains why even a familiar email conversation can contain a fraudulent request.
 
 Name an alternate approver before the holidays. If nobody can verify the change, hold it until someone can.
 
@@ -173,17 +157,12 @@ Name an alternate approver before the holidays. If nobody can verify the change,
 
 Before the last person leaves, run one complete test using a harmless message and an approved external test address.
 
-1\. **Send a sample request.** Use a subject such as “Test delivery change” and leave out real customer details.
-
-2\. **Read the automatic reply.** Check the return date, contact details, and instructions a customer would receive.
-
-3\. **Follow those instructions.** Confirm that the message reaches the address or person listed in the reply.
-
-4\. **Have the covering employee answer.** They should sign in with their own account on the device they’ll use during the break.
-
-5\. **Check the sender’s name.** Confirm that the customer sees the expected department or delegate.
-
-6\. **Switch shifts.** Ask another authorized employee to find the response and explain what still needs attention.
+1. **Send a sample request.** Use a subject such as “Test delivery change” and leave out real customer details.
+2. **Read the automatic reply.** Check the return date, contact details, and instructions a customer would receive.
+3. **Follow those instructions.** Confirm that the message reaches the address or person listed in the reply.
+4. **Have the covering employee answer.** They should sign in with their own account on the device they’ll use during the break.
+5. **Check the sender’s name.** Confirm that the customer sees the expected department or delegate.
+6. **Switch shifts.** Ask another authorized employee to find the response and explain what still needs attention.
 
 That last step catches a problem an ordinary sign-in test misses. The first employee may be able to answer a customer perfectly while the next person has no idea what was promised.
 
@@ -192,35 +171,20 @@ That last step catches a problem an ordinary sign-in test misses. The first empl
 Use this checklist with your office manager, department leads, and IT provider before the break and again when employees return.
 
 | Task | Complete |
-
 |---|:---:|
-
 | Assign a primary and backup contact for each critical inbox. | ☐ |
-
 | Confirm holiday coverage hours and the urgent contact number. | ☐ |
-
 | Schedule internal and external automatic replies. | ☐ |
-
 | Verify that the alternate address is monitored. | ☐ |
-
 | Decide how to catch urgent messages that customers don’t resend. | ☐ |
-
 | Give each employee only the mailbox or calendar permissions needed. | ☐ |
-
 | Confirm direct sign-in is blocked for shared mailbox accounts. | ☐ |
-
 | Test each covering employee’s own sign-in and MFA. | ☐ |
-
 | Check the From address and shared Sent Items history. | ☐ |
-
 | Review forwarding rules and remove unauthorized destinations with IT. | ☐ |
-
 | Name an alternate payment approver. | ☐ |
-
 | Run a test request through both shifts. | ☐ |
-
 | Record who will remove temporary permissions and when. | ☐ |
-
 | After the break, confirm replies have stopped and temporary access is gone. | ☐ |
 
 ## What to Do When Everyone Returns
@@ -237,9 +201,9 @@ For a contractor with a Beaumont office and crews working in Port Arthur and Ora
 
 At Recon Managed Services, we help businesses manage Microsoft 365, secure employee accounts, and plan for the way people work across locations and shifts.
 
-Through our \[Managed IT Services\]([https://reconms.com/managed/](https://reconms.com/managed/)) and \[Cybersecurity Services\]([https://reconms.com/cybersecurity/](https://reconms.com/cybersecurity/)), we can help your team review mailbox permissions, identify unnecessary access, and work through practical questions about authentication and email security.
+Through our [Managed IT Services](https://reconms.com/managed/) and [Cybersecurity Services](https://reconms.com/cybersecurity/), we can help your team review mailbox permissions, identify unnecessary access, and work through practical questions about authentication and email security.
 
-Our \[free business security checkup\]([https://reconms.com/free-security-checkup/](https://reconms.com/free-security-checkup/)) is a starting point for reviewing public information about your email domain and website. To see who can open your billing inbox or send messages on behalf of a manager, we’ll need to review those internal settings with your team.
+Our [free business security checkup](https://reconms.com/free-security-checkup/) is a starting point for reviewing public information about your email domain and website. To see who can open your billing inbox or send messages on behalf of a manager, we’ll need to review those internal settings with your team.
 
 ## Frequently Asked Questions About Out-of-Office Security
 
@@ -249,7 +213,7 @@ Yes. Each person uses their own licensed Exchange Online mailbox and receives th
 
 ### Does a Microsoft 365 shared mailbox need its own MFA phone?
 
-1. In the standard shared mailbox setup, each authorized employee signs in through their own account. Enforce MFA for those individual accounts and keep the shared mailbox’s direct sign-in blocked.
+No. In the standard shared mailbox setup, each authorized employee signs in through their own account. Enforce MFA for those individual accounts and keep the shared mailbox’s direct sign-in blocked.
 
 ### Can I let someone manage my calendar without opening my entire inbox?
 
@@ -257,7 +221,7 @@ Yes. Outlook supports calendar delegation. Ask IT to configure the level of acce
 
 ### Will my out-of-office reply automatically forward email to a coworker?
 
-1. An automatic reply sends a response to the sender. Forwarding, shared mailbox access, and delegation are separate settings.
+No. An automatic reply sends a response to the sender. Forwarding, shared mailbox access, and delegation are separate settings.
 
 ### Why can I open a shared mailbox but can’t send a reply from it?
 
@@ -278,13 +242,9 @@ If you’re unsure who can read, send, or forward email on behalf of your busine
 **[Contact Recon Managed Services](https://reconms.com/contact/)** to talk through your Microsoft 365 email coverage and security settings.
 
 **Recon Managed Services**  
-
 2590 Calder Avenue  
-
 Beaumont, TX 77702  
-
 **Phone:** (409) 757-8115  
-
-**Website:** \[[www.reconms.com](http://www.reconms.com)\]([https://reconms.com](https://reconms.com))
+**Website:** [www.reconms.com](https://reconms.com)
 
 *IT that works. So you can.*
