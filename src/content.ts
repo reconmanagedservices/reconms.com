@@ -80,6 +80,8 @@ export const site = {
   securityLicense: 'TX Private Security License #B30823401',
   linkedIn: 'https://www.linkedin.com/company/reconms/',
   facebook: 'https://www.facebook.com/reconms',
+  /** Google Business Profile share link (reviews, hours, directions). */
+  googleBusinessProfile: 'https://share.google/wmidqXs5bq3ABiOzt',
 };
 
 export const navItems: [label: string, path: string][] = [

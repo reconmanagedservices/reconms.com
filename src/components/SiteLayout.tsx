@@ -8,6 +8,7 @@ import { Icon } from './Icon';
 const socialLinks: { label: string; href: string; brand: Brand }[] = [
   { label: 'LinkedIn', href: site.linkedIn, brand: 'linkedin' },
   { label: 'Facebook', href: site.facebook, brand: 'facebook' },
+  { label: 'Google', href: site.googleBusinessProfile, brand: 'google' },
 ];
 
 // Dedicated service pages live outside /services/ (old URLs), but belong to the Services menu item.
