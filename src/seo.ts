@@ -342,7 +342,7 @@ export function structuredData() {
         closes: site.hours.closes,
       },
       hasMap: site.directionsUrl,
-      sameAs: [site.linkedIn, site.facebook, site.googleBusinessProfile],
+      sameAs: [site.linkedIn, site.facebook, site.googleEntityUrl],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'IT services and business technology',

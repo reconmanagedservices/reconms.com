@@ -82,6 +82,8 @@ export const site = {
   facebook: 'https://www.facebook.com/reconms',
   /** Google Business Profile share link (reviews, hours, directions). */
   googleBusinessProfile: 'https://share.google/wmidqXs5bq3ABiOzt',
+  /** The same profile by its permanent Google ID (what the link above redirects to), for structured data. */
+  googleEntityUrl: 'https://www.google.com/search?kgmid=/g/11xzx5l619',
 };
 
 export const navItems: [label: string, path: string][] = [
