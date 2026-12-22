@@ -7,6 +7,7 @@ description: >-
   cybersecurity checks Southeast Texas businesses should complete before
   year-end to protect their data, employees, and operations heading into 2027.
 category: Security
+image: /assets/blog/recon-year-end-cybersecurity-checklist-southeast-texas.webp
 imageAlt: >-
   An illustrated cybersecurity checklist and gold padlock overlooking a
   Southeast Texas riverfront at sunset, with local businesses, a steel bridge,
@@ -86,19 +87,12 @@ Does that subcontractor still have access to your company's information?
 Your organization should periodically review access to:
 
 - Microsoft 365 accounts.
-
 - Company email and shared mailboxes.
-
 - Accounting and payroll applications.
-
 - Shared files and network folders.
-
 - Remote access and VPN connections.
-
 - Cloud-based business applications.
-
 - Administrative accounts.
-
 - Third-party vendor accounts.
 
 Former employees should no longer have active access to company resources. Existing employees should have permissions appropriate for their current responsibilities.
@@ -140,19 +134,12 @@ The \[Federal Trade Commission\]([https://www.ftc.gov/business-guidance/small-bu
 Businesses should prioritize enabling and enforcing MFA wherever supported, particularly for:
 
 - Microsoft 365 and company email.
-
 - Online banking.
-
 - Accounting and payroll software.
-
 - Remote access services.
-
 - Administrative accounts.
-
 - Cloud applications.
-
 - Backup management systems.
-
 - Password management platforms.
 
 It's also important to verify that MFA is actually enforced.
@@ -212,19 +199,12 @@ The \[FBI\]([https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/bus
 Employees should be particularly cautious about:
 
 - Unexpected gift card purchase requests.
-
 - Changes to vendor banking information.
-
 - Fraudulent invoices.
-
 - Fake shipping and delivery notifications.
-
 - Emails impersonating company executives.
-
 - Unexpected payroll or direct deposit changes.
-
 - Fake Microsoft 365 authentication requests.
-
 - Fraudulent year-end financial documents.
 
 ### Establish a Payment Verification Policy
@@ -270,23 +250,14 @@ These situations can introduce unnecessary risk.
 A comprehensive year-end technology review should consider:
 
 - Desktop and laptop computers.
-
 - Windows and other operating systems.
-
 - Business servers.
-
 - Firewalls and networking equipment.
-
 - Wireless access points.
-
 - Internet browsers.
-
 - Microsoft Office applications.
-
 - Third-party business applications.
-
 - Security cameras and network-connected equipment.
-
 - Mobile devices and tablets.
 
 It's equally important to identify equipment that is approaching or has already reached the end of its supported lifecycle.
@@ -336,19 +307,12 @@ However, maintaining a reliable backup strategy requires ongoing monitoring, mai
 ### Questions to Ask Before the End of the Year
 
 - Which systems and information are being backed up?
-
 - How frequently are backups performed?
-
 - When was the last successful backup?
-
 - Where are backup copies stored?
-
 - Are backup copies protected against unauthorized deletion?
-
 - Is Microsoft 365 information appropriately protected?
-
 - When was the last successful restoration test?
-
 - How quickly could critical business applications be recovered?
 
 One practical exercise is selecting an important document your business will need in January and asking your IT provider to restore a previous version to a separate, secure location.
@@ -390,21 +354,13 @@ The end of the year is an excellent opportunity to review your Microsoft 365 env
 Your IT provider should evaluate areas such as:
 
 - Employee and administrative accounts.
-
 - Multifactor authentication enforcement.
-
 - External email forwarding.
-
 - Shared mailbox permissions.
-
 - Suspicious inbox rules.
-
 - External file-sharing permissions.
-
 - Guest accounts.
-
 - Third-party application permissions.
-
 - Email authentication and security configurations.
 
 ### Why Email Forwarding Rules Matter
@@ -454,17 +410,11 @@ If your employees haven't participated in cybersecurity training recently, consi
 Effective training should help employees understand:
 
 - How to recognize phishing emails.
-
 - How to identify suspicious login requests.
-
 - How to safely handle sensitive information.
-
 - How to recognize social engineering attempts.
-
 - How to report suspected security incidents.
-
 - How to verify unusual financial requests.
-
 - How to use company-approved technology securely.
 
 Training should also reflect the responsibilities of individual employees.
@@ -520,21 +470,13 @@ A cybersecurity incident response plan establishes the responsibilities and proc
 At a minimum, businesses should establish:
 
 - Emergency IT support contact information.
-
 - Primary and alternate management contacts.
-
 - Procedures for reporting suspicious activity.
-
 - Responsibilities for coordinating an incident.
-
 - Alternative communication methods.
-
 - Cyber insurance contact information, where applicable.
-
 - Backup and recovery responsibilities.
-
 - Procedures for communicating with affected employees and customers.
-
 - Contact information for appropriate legal and financial professionals.
 
 Important emergency contact information should be securely accessible even if your company's primary technology systems become unavailable.
@@ -662,17 +604,11 @@ That's why Recon Managed Services offers a **free business security checkup**.
 Our online security checkup evaluates publicly available information about your organization's technology environment across several important areas, including:
 
 - Email security and authentication.
-
 - Website and certificate security.
-
 - Potential vulnerability exposure.
-
 - Domain and DNS security.
-
 - External infrastructure security.
-
 - Software lifecycle management.
-
 - Known data breach exposure.
 
 You'll receive a security score out of 100, along with practical recommendations to help you understand potential areas for improvement.
@@ -681,7 +617,7 @@ There's no software to install, no passwords to provide, and no obligation to pu
 
 The checkup provides an initial look at your organization's publicly visible security. A more comprehensive cybersecurity assessment can evaluate internal systems, employee devices, account security, backups, and other protections.
 
-**\[Get Your Free Business Security Checkup\]([https://reconms.com/free-security-checkup/)](https://reconms.com/free-security-checkup/)**)**
+**\[Get Your Free Business Security Checkup\]([https://reconms.com/free-security-checkup/)](https://reconms.com/free-security-checkup/)**)\*\*
 
 ## Frequently Asked Questions About Year-End Cybersecurity
 
@@ -755,6 +691,6 @@ Beaumont, TX 77702
 
 **Phone:** (409) 757-8115  
 
-**Website:** \[[www.reconms.com](http://www.reconms.com)\]([https://reconms.com](https://reconms.com))
+**Website:** \[
 
 *IT that works. So you can.*
