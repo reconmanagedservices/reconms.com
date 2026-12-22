@@ -149,11 +149,8 @@ With a properly configured shared mailbox, the person on duty signs in with thei
 Before anyone leaves, make sure the covering employee can use their approved authentication method on the device they’ll actually have available.
 
 - Keep passwords, one-time codes, and authentication approvals private.
-
 - Deny unexpected sign-in requests and report them to IT immediately.
-
 - If you’ve already approved an unfamiliar request, call IT right away from a trusted number.
-
 - If a phone is lost or replaced, follow your organization’s account recovery process.
 
 You shouldn’t have to interrupt Christmas dinner so someone at work can check a delivery schedule.
@@ -252,7 +249,7 @@ Yes. Each person uses their own licensed Exchange Online mailbox and receives th
 
 ### Does a Microsoft 365 shared mailbox need its own MFA phone?
 
-No. In the standard shared mailbox setup, each authorized employee signs in through their own account. Enforce MFA for those individual accounts and keep the shared mailbox’s direct sign-in blocked.
+1. In the standard shared mailbox setup, each authorized employee signs in through their own account. Enforce MFA for those individual accounts and keep the shared mailbox’s direct sign-in blocked.
 
 ### Can I let someone manage my calendar without opening my entire inbox?
 
@@ -260,7 +257,7 @@ Yes. Outlook supports calendar delegation. Ask IT to configure the level of acce
 
 ### Will my out-of-office reply automatically forward email to a coworker?
 
-No. An automatic reply sends a response to the sender. Forwarding, shared mailbox access, and delegation are separate settings.
+1. An automatic reply sends a response to the sender. Forwarding, shared mailbox access, and delegation are separate settings.
 
 ### Why can I open a shared mailbox but can’t send a reply from it?
 
